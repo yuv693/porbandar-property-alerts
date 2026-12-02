@@ -160,6 +160,34 @@
             text-align: left; 
             word-wrap: break-word;
         }
+        .photo-box {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f7ff;
+            border: 1px dashed #1a73e8;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .photo-box img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 6px;
+            margin-top: 8px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .photo-link-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #1a73e8;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -236,7 +264,8 @@
 💵 ઈ.એમ.ડી. રકમ: ₹ [Amount]/-
 📅 હરાજી તારીખ: [Date & Time]
 📞 સંપર્ક અધિકારી: [Officer Name & Phone Number]
-🔗 લિંક: [Direct Link / N/A]
+🔗 લિંક: [Direct Plain URL Link without brackets / N/A]
+🖼️ ફોટો લિંક: [Direct Image/Photo URL if available, else N/A]
 
 ⚠️ ખાસ નોંધ: આ માહિતી માત્ર જાણકારી માટે છે. બોલી લગાવતા પહેલા બેંક શાખાનો સંપર્ક કરવો.
 
@@ -261,7 +290,8 @@ ${WA_GROUP_LINK}`;
 💵 ઈ.એમ.ડી. રકમ: ₹ [Amount]/- (If available, else N/A)
 📅 હરાજી તારીખ & સમય: [Date & Time]
 📞 સંપર્ક અધિકારી: [Officer / Yard Contact Name & Mobile Number]
-🔗 લિંક: [Direct Link / N/A]
+🔗 લિંક: [Direct Plain URL Link without brackets / N/A]
+🖼️ ફોટો લિંક: [Direct Image/Photo URL if available, else N/A]
 
 ⚠️ ખાસ નોંધ: આ માહિતી માત્ર જાણકારી માટે છે. બોલી લગાવતા પહેલા યાર્ડ પર જઈ વાહનની સ્થિતિ, વીમો અને કાગળો (RC Book/NOC) ચકાસી લેવા.
 
@@ -281,7 +311,8 @@ ${WA_GROUP_LINK}`;
 💵 ઈ.એમ.ડી. રકમ: ₹ [Amount]/-
 📅 હરાજી તારીખ / છેલ્લી તારીખ: [Date & Time]
 📞 સંપર્ક અધિકારી: [Office / Dealing Officer Name & Phone]
-🔗 લિંક: [Direct Link / N/A]
+🔗 લિંક: [Direct Plain URL Link without brackets / N/A]
+🖼️ ફોટો લિંક: [Direct Image/Photo URL if available, else N/A]
 
 ⚠️ ખાસ નોંધ: આ માહિતી માત્ર જાણકારી માટે છે. વિગતવાર માહિતી માટે સંબંધિત કચેરીનો સંપર્ક કરવો.
 
@@ -301,8 +332,8 @@ TIME RANGE & SOURCES:
 STRICT RULES TO FOLLOW:
 1. DATE FILTER: ONLY include auction notices where the Auction Date is AFTER TODAY (${dateString}), including next month and future dates.
 2. PRICE MANDATORY: Include exact numerical Reserve Price (Amount in ₹) and EMD Amount. Do NOT write "N/A" for Price or EMD.
-3. MANDATORY CONTACT & DIRECT LINK: Strictly include Dealing Officer Name, Mobile/Phone Number, Bank Branch Address, and exact Web URL/Link of the auction listing.
-4. DO NOT include any Google Maps links or markdown URL brackets. Write simple plain text.
+3. MANDATORY CONTACT & DIRECT LINK: Strictly include Dealing Officer Name, Mobile/Phone Number, Bank Branch Address, and exact Web URL/Link of the auction listing. Also include a direct Photo/Image URL if available on the listing.
+4. DO NOT use Markdown links like [url](url) or bold ** stars. Write plain text URLs only.
 
 Har ek property ki report ko strictly is Gujarati format me likho:
 ${BANK_FORMAT}`;
@@ -325,8 +356,8 @@ TIME RANGE & SOURCES:
 STRICT RULES TO FOLLOW:
 1. DATE FILTER: ONLY include vehicle auctions scheduled AFTER TODAY (${dateString}), including next month's future dates.
 2. ALL GUJARAT COVERAGE: Include vehicles located at any yard across Gujarat. Clearly mention the City & District name for each vehicle.
-3. VEHICLE, PAPERS & YARD DETAILS: Include vehicle model/type, registration number (GJ series), RC/paper status, insurance status, auction mode (online/yard/tender), exact parking yard address in Gujarat, reserve price, and officer/yard contact number.
-4. DO NOT include any Google Maps links or markdown URL brackets. Write simple plain text.
+3. VEHICLE, PAPERS & YARD DETAILS: Include vehicle model/type, registration number (GJ series), RC/paper status, insurance status, auction mode (online/yard/tender), exact parking yard address in Gujarat, reserve price, and officer/yard contact number. Also include a direct Photo/Image URL if available.
+4. DO NOT use Markdown links like [url](url) or bold ** stars. Write plain text URLs only.
 
 Har ek vehicle auction ki report ko strictly is Gujarati format me likho:
 ${VEHICLE_FORMAT}`;
@@ -349,8 +380,9 @@ TIME RANGE & SOURCES:
 STRICT RULES TO FOLLOW:
 1. DATE FILTER: ONLY include notices where the Auction / Tender Last Date is AFTER TODAY (${dateString}), covering next month's upcoming dates as well.
 2. PRICE MANDATORY: Include exact numerical Reserve Price / Tender Deposit Amount in ₹. Do NOT write "N/A".
-3. MANDATORY CONTACT & DIRECT LINK: Include Officer/Department contact person name, phone number, and official online portal link.
+3. MANDATORY CONTACT & DIRECT LINK: Include Officer/Department contact person name, phone number, and official online portal link. Also include a direct Photo/Image URL if available.
 4. FULL LEGAL DETAILS: Must include complete full address with Survey numbers, Owner name, and Tender ID.
+5. DO NOT use Markdown links like [url](url) or bold ** stars. Write plain text URLs only.
 
 Har ek item ki report ko strictly is Gujarati format me likho:
 ${GOVT_FORMAT}`;
@@ -358,6 +390,24 @@ ${GOVT_FORMAT}`;
             document.getElementById("govtFinalPrompt").value = prompt;
             document.getElementById("govtResultBox").style.display = "block";
             document.getElementById("govtGeminiBtn").style.display = "block";
+        }
+
+        function cleanWhatsAppText(raw) {
+            let text = raw.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$2");
+            text = text.replace(/\*\*/g, "");
+            text = text.replace(/^[ \t]*-{3,}[ \t]*$/gm, "");
+            return text.trim();
+        }
+
+        function extractPhotoUrl(text) {
+            // Check explicit photo link line first
+            const lineMatch = text.match(/(?:🖼️\s*)?(?:ફોટો\s*લિંક|Photo\s*Link|Image\s*Link)\s*:\s*(https?:\/\/[^\s\n]+)/i);
+            if (lineMatch && lineMatch[1] && !/n\/a/i.test(lineMatch[1])) {
+                return lineMatch[1].trim();
+            }
+            // Fallback: any direct image extension URL in text
+            const imgMatch = text.match(/(https?:\/\/[^\s\n]+?\.(?:jpg|jpeg|png|webp|gif)(?:\?[^\s\n]*)?)/i);
+            return imgMatch ? imgMatch[1].trim() : null;
         }
 
         function copyTextReliable(text, successMsg) {
@@ -409,18 +459,23 @@ ${GOVT_FORMAT}`;
                 return;
             }
 
+            let firstEmojiIndex = bulkText.search(/🚨|🏛️/);
+            if (firstEmojiIndex !== -1) {
+                bulkText = bulkText.substring(firstEmojiIndex);
+            }
+
             let rawParts = bulkText.split(/(?=(?:^|\n)[ \t]*(?:🚨|🏛️))/g);
             let blocks = [];
 
             rawParts.forEach((part) => {
-                let cleaned = part.trim();
+                let cleaned = cleanWhatsAppText(part);
                 if (cleaned.length > 20) {
                     blocks.push(cleaned);
                 }
             });
 
             if (blocks.length === 0 && bulkText.length > 0) {
-                blocks.push(bulkText);
+                blocks.push(cleanWhatsAppText(bulkText));
             }
 
             let count = 0;
@@ -447,18 +502,47 @@ ${GOVT_FORMAT}`;
 
                 card.appendChild(headerDiv);
                 card.appendChild(textDiv);
+
+                const photoUrl = extractPhotoUrl(cleaned);
+                if (photoUrl) {
+                    let photoBox = document.createElement("div");
+                    photoBox.className = "photo-box";
+
+                    let photoLabel = document.createElement("div");
+                    photoLabel.style.cssText = "font-size: 12px; font-weight: bold; color: #1a73e8;";
+                    photoLabel.textContent = "🖼️ Property / Item Photo";
+
+                    let imgEl = document.createElement("img");
+                    imgEl.src = photoUrl;
+                    imgEl.alt = "Auction Photo";
+                    imgEl.onerror = function() {
+                        this.style.display = "none";
+                    };
+
+                    let openLink = document.createElement("a");
+                    openLink.href = photoUrl;
+                    openLink.target = "_blank";
+                    openLink.className = "photo-link-btn";
+                    openLink.textContent = "🔗 Photo Full Size Me Dekho";
+
+                    photoBox.appendChild(photoLabel);
+                    photoBox.appendChild(imgEl);
+                    photoBox.appendChild(openLink);
+                    card.appendChild(photoBox);
+                }
+
                 card.appendChild(copyBtn);
                 container.appendChild(card);
             });
 
-            alert(`✅ Total ${count} PURI notices ke complete single cards ban gaye hain!`);
+            alert(`✅ Total ${count} PURI notices ke clean single cards ban gaye hain!`);
         }
 
         function copySpecificProperty(elementId) {
             const textElement = document.getElementById(elementId);
             if (!textElement) return;
             const fullText = textElement.textContent;
-            copyTextReliable(fullText, "✅ Pura Card Copy ho gaya! Ab WhatsApp me paste kar do.");
+            copyTextReliable(fullText, "✅ Clean Card Copy ho gaya! Ab WhatsApp me paste kar do.");
         }
     </script>
 
